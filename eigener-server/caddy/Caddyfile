@@ -1,0 +1,11 @@
+{$MENEA_DOMAIN} {
+	# Home network without a public domain: remove the "#" in the next line.
+	# Caddy then uses its own CA, which must be trusted on the iPhone (see README).
+	# tls internal
+
+	request_body {
+		max_size 50MB
+	}
+
+	reverse_proxy webdav:8080
+}
