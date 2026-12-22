@@ -1,0 +1,81 @@
+# Menea: own WebDAV server / eigener WebDAV-Server
+# Guide / Anleitung: README.en.md, README.de.md
+#
+# COMPOSE_PROFILES in .env selects what runs in front of the WebDAV server:
+#   domain  Caddy, own domain, automatic HTTPS
+#   tunnel  Cloudflare Tunnel, no open ports
+#   (empty) WebDAV on 127.0.0.1 only, e.g. for "tailscale serve"
+
+services:
+  webdav:
+    image: rclone/rclone:1.76.1
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    command:
+      - serve
+      - webdav
+      - /data
+      - --addr=:8080
+      - --htpasswd=/auth/users.htpasswd
+      - --disable-dir-list
+      - --disable-zip
+    environment:
+      RCLONE_CACHE_DIR: /tmp/rclone
+    volumes:
+      - ./data:/data
+      - ./auth:/auth:ro
+    ports:
+      # This machine only. Never change this to 0.0.0.0: it is plain HTTP.
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    profiles: ["domain"]
+    restart: unless-stopped
+    depends_on:
+      - webdav
+    environment:
+      MENEA_DOMAIN: ${MENEA_DOMAIN:-}
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    depends_on:
+      - webdav
+    command: ["tunnel", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  caddy_data:
+  caddy_config:
