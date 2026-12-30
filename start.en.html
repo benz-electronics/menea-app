@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menea – Cycle Calendar and Tampon Timer</title>
+<meta name="description" content="Menea is a private app for iPhone: cycle calendar, timer for tampons and pads, wellbeing and painkillers. Free, without ads and without tracking.">
+<link rel="icon" href="bilder/symbol.png">
+<link rel="alternate" hreflang="de" href="https://menea.benz-apps.ch/start.html">
+<link rel="alternate" hreflang="en" href="https://menea.benz-apps.ch/start.en.html">
+<link rel="alternate" hreflang="fr" href="https://menea.benz-apps.ch/start.fr.html">
+<link rel="alternate" hreflang="it" href="https://menea.benz-apps.ch/start.it.html">
+<style>
+  :root { color-scheme: light dark; --accent: #d02a2d; --line: #0002; --soft: #ffecec; --ink: #1c1c1e; --bg: #fff; --quiet: #5c5c61; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #ff6b6d; --line: #fff3; --soft: #2c1a1b; --ink: #f2f2f4; --bg: #121214; --quiet: #b0b0b6; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+  .page { max-width: 880px; margin: 0 auto; padding: 24px 20px 56px; }
+  a { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: flex-end; font-size: 15px; }
+  nav [aria-current] { color: var(--quiet); }
+  header { display: flex; gap: 28px; align-items: center; margin: 40px 0 48px; }
+  header img { width: 128px; height: 128px; border-radius: 28px; flex: none; box-shadow: 0 0 0 1px var(--line); }
+  .name { color: var(--accent); font-weight: 600; margin: 0; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 4px 0 14px; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin: 56px 0 14px; letter-spacing: -.01em; }
+  p { margin: 0 0 14px; }
+  header p:last-child, .note, .need { color: var(--quiet); }
+  .need { font-size: 15px; margin: 10px 0 0; }
+  .button { display: inline-block; background: #d02a2d; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 14px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 0; padding: 0; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 22px; background: #ffecec; }
+  figcaption { font-size: 15px; line-height: 1.4; color: var(--quiet); padding: 10px 4px 0; }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 240px 1fr; gap: 4px 28px; padding: 16px 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; } dd { margin: 0; }
+  .drive { background: var(--soft); border-radius: 22px; padding: 26px 28px 14px; margin-top: 56px; }
+  .drive h2 { margin-top: 0; }
+  ul { margin: 0 0 14px; padding-left: 1.2em; } li { margin-bottom: 4px; }
+  .note { font-size: 15px; margin-top: 48px; }
+  footer { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; }
+  @media (max-width: 640px) {
+    header { display: block; margin: 28px 0 36px; } header img { width: 96px; height: 96px; border-radius: 21px; margin-bottom: 18px; }
+    .shots { grid-template-columns: repeat(3, 70%); overflow-x: auto; margin: 32px -20px 0; padding: 0 20px 8px; scroll-snap-type: x proximity; } figure { scroll-snap-align: center; }
+    dl > div { grid-template-columns: 1fr; } .drive { padding: 22px 20px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<nav>
+  <a href="start.html" hreflang="de" lang="de">Deutsch</a>
+  <span aria-current="page">English</span>
+  <a href="start.fr.html" hreflang="fr" lang="fr">Français</a>
+  <a href="start.it.html" hreflang="it" lang="it">Italiano</a>
+</nav>
+
+<header>
+  <img src="bilder/symbol.png" width="128" height="128" alt="">
+  <div>
+    <p class="name">Menea</p>
+    <h1>Your cycle belongs to you.</h1>
+    <p>Menea is with you through your period and your cycle: a calendar, a timer for tampons and pads, and everything else you want to keep an eye on. Free, without ads and without tracking.</p>
+  </div>
+</header>
+
+<main>
+<p><a class="button" href="https://apps.apple.com/ch/app/menea-zyklus-periode/id6838112621">View in the App Store</a></p>
+<p class="need">For iPhones with iOS 26 or later.</p>
+
+<h2>What Menea Does</h2>
+<dl>
+  <div><dt>Cycle calendar</dt><dd>Log period days and see when your next period is expected. Menea calculates with your own cycles and explains the cycle phases.</dd></div>
+  <div><dt>Timer for tampons and pads</dt><dd>Start with one tap. Menea reminds you before the planned wear time is over and shows the countdown on the Lock Screen.</dd></div>
+  <div><dt>Wellbeing, water and body values</dt><dd>Log energy, mood, pain, water, temperature, sleep and weight, and see how they change during your cycle.</dd></div>
+  <div><dt>Painkillers</dt><dd>Log what you take and see when an ingredient is possible again according to the package leaflet.</dd></div>
+  <div><dt>Report for your doctor</dt><dd>Your entries as a PDF for your doctor.</dd></div>
+  <div><dt>Sharing with your partner</dt><dd>Only if you want, read-only and revocable at any time.</dd></div>
+</dl>
+
+<div class="shots">
+  <figure><img src="bilder/zyklus-en.jpg" width="540" height="1100" alt="Cycle calendar in Menea with period days and prediction"><figcaption>Cycle: period, prediction and fertile days</figcaption></figure>
+  <figure><img src="bilder/timer-en.jpg" width="540" height="1100" alt="Running timer in Menea with the time left"><figcaption>Timer: a reminder before the wear time ends</figcaption></figure>
+  <figure><img src="bilder/daten-en.jpg" width="540" height="1100" alt="Insights in Menea"><figcaption>Data: history and insights</figcaption></figure>
+</div>
+
+<h2>Your Entries Stay With You</h2>
+<p>Your entries are on your iPhone or, end-to-end encrypted, in your own iCloud. You don’t need an account with us, and we can’t read your entries. There are no ads, no tracking and no analytics tools.</p>
+
+<section class="drive">
+  <h2>What Menea Uses Google Drive For</h2>
+  <p>Google Drive is optional and comes with version 1.1. Menea only asks for it if you choose it for one of these purposes:</p>
+  <ul>
+    <li>sharing your cycle with a partner without iCloud, for example on an Android phone</li>
+    <li>keeping your own devices in sync without iCloud</li>
+    <li>storing encrypted backups in your Google Drive</li>
+  </ul>
+  <p>Menea only sees the files it created itself, not your other files. The files are encrypted on your device before they go to Google. None of it goes to us, and we pass nothing on. You can withdraw the access at any time in your <a href="https://myaccount.google.com/connections">Google Account</a>.</p>
+  <p>More about this in the <a href="https://menea.benz-apps.ch/#en">privacy policy</a>.</p>
+</section>
+
+<p class="note">Menea is not a medical device and not a contraceptive. Predictions are estimates and must not be used for contraception. Menea does not replace medical advice.</p>
+</main>
+
+<footer>
+  <a href="https://menea.benz-apps.ch/#en">Privacy</a>
+  <a href="support.html">Support</a>
+  <a href="mailto:menea@benz-apps.ch">Contact</a>
+</footer>
+</div>
+</body>
+</html>
